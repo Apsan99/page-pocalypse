@@ -1,6 +1,3 @@
-// content.js - the chaos engine v2
-// 7 tools, defensive DOM handling, works on gmail/facebook/whatever
-// if this crashes your browser you deserve it
 
 (function () {
   'use strict';
@@ -8,11 +5,10 @@
   if (window.__pagepocalypse_v2_loaded) return;
   window.__pagepocalypse_v2_loaded = true;
 
-  // ---- DEFAULT TROLL FACE ----
-  // fallback emoji-style inline svg if no custom image and no bundled image
+
   const TROLL_FACE_FALLBACK = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23f0c040' stroke='%23000' stroke-width='3'/%3E%3Cellipse cx='35' cy='42' rx='10' ry='13' fill='%23fff' stroke='%23000' stroke-width='2'/%3E%3Cellipse cx='65' cy='42' rx='10' ry='13' fill='%23fff' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='37' cy='45' r='5' fill='%23000'/%3E%3Ccircle cx='67' cy='45' r='5' fill='%23000'/%3E%3Ccircle cx='39' cy='43' r='2' fill='%23fff'/%3E%3Ccircle cx='69' cy='43' r='2' fill='%23fff'/%3E%3Cellipse cx='50' cy='72' rx='22' ry='12' fill='%23000'/%3E%3Cellipse cx='50' cy='68' rx='18' ry='9' fill='%23f0c040'/%3E%3Cpath d='M28 68 Q50 84 72 68' fill='%23000'/%3E%3Cpath d='M22 30 Q32 20 42 29' stroke='%23000' stroke-width='3' fill='none'/%3E%3Cpath d='M58 29 Q68 20 78 30' stroke='%23000' stroke-width='3' fill='none'/%3E%3C/svg%3E`;
 
-  // get extension url for bundled default image
+ 
   function getExtensionTrollUrl() {
     try {
       return chrome.runtime.getURL('troll_default.png');
@@ -91,20 +87,20 @@
     // header
     const header = document.createElement('div');
     header.className = 'pp-header';
-    header.innerHTML = `<span class="pp-skull">💀</span><div class="pp-logo">PAGE-<br>POCALYPSE</div>`;
+    header.innerHTML = `<span class="pp-skull"></span><div class="pp-logo">PAGE-<br>POCALYPSE</div>`;
 
     // buttons area
     const buttons = document.createElement('div');
     buttons.className = 'pp-buttons';
 
-    // define each tool button: id, emoji, label, handler
+   
     const tools = [
-      { id: 'pp-cage',    icon: '🐦', label: 'Cage-ify',      fn: doCageify,       toggle: false },
-      { id: 'pp-spin',    icon: '🌀', label: 'Spin Doctor',   fn: toggleSpin,      toggle: true  },
+      { id: 'pp-cage',    icon: '', label: 'Cage-ify',      fn: doCageify,       toggle: false },
+      { id: 'pp-spin',    icon: '', label: 'Spin Doctor',   fn: toggleSpin,      toggle: true  },
       { id: 'pp-comic',   icon: '💬', label: 'Comic Anarchy', fn: toggleComic,     toggle: true  },
       { id: 'pp-troll',   icon: '😂', label: 'Troll Stamp',   fn: toggleTroll,     toggle: true  },
-      { id: 'pp-gravity', icon: '⬇️', label: 'GRAVITY',       fn: toggleGravity,   toggle: true  },
-      { id: 'pp-mirror',  icon: '🪞', label: 'Mirror World',  fn: toggleMirror,    toggle: true  },
+      { id: 'pp-gravity', icon: '', label: 'GRAVITY',       fn: toggleGravity,   toggle: true  },
+      { id: 'pp-mirror',  icon: '', label: 'Mirror World',  fn: toggleMirror,    toggle: true  },
       { id: 'pp-eyeball', icon: '👁️', label: 'Eyeballs',      fn: toggleEyeballs,  toggle: true  },
     ];
 
@@ -127,7 +123,7 @@
 
     const resetBtn = document.createElement('button');
     resetBtn.className = 'pp-reset-btn';
-    resetBtn.textContent = '💣 RESET ALL';
+    resetBtn.textContent = ' RESET ALL';
     resetBtn.addEventListener('click', function(e) { e.stopPropagation(); resetAll(); });
 
     const hideBtn = document.createElement('button');
@@ -254,14 +250,13 @@
     }
   }
 
-  // ---- TOOL 3: COMIC ANARCHY ----
-  // comic sans + pink + bold + floating speech bubbles + sound effects
+  
 
   const COMIC_PHRASES = [
-    'LOL!', 'OMG!', 'WTF!', 'ROFL!', 'YOLO!', 'BRUH!', 'NO WAY!',
+    'LOL!', 'OMG!', 'WTH!', 'ROFL!', 'YOLO!', 'BRUH!', 'Nah bro not today!',
     'LITERALLY!', 'SAME!', '💀💀💀', 'NOT ME!', 'PERIODT!',
-    'DEAD 😭', 'AYO!', 'SHEESH!', 'BIG L!', 'SLAY!', 'BESTIE!',
-    'ON GOD!', 'BUSSIN!', 'NO CAP!', 'FR FR!', 'LOWKEY THO',
+    'DEAD 😭', 'AYO!', 'what is this', 'BIG L!', 'SLAY!', 'BESTIE!',
+    'Ohhh GOD!', 'BUSSIN!', 'NO CAP!', 'FR FR!', 'LOWKEY THO',
   ];
 
   function toggleComic() {
@@ -269,7 +264,7 @@
     setBtnState('pp-comic', state.comicActive);
 
     if (state.comicActive) {
-      // inject the style
+    
       if (!comicStyleEl) {
         comicStyleEl = document.createElement('style');
         comicStyleEl.id = 'pagepocalypse-comic-style';
@@ -372,8 +367,7 @@
     }
   }
 
-  // ---- TOOL 5: GRAVITY MODE ----
-  // grabs random elements off the page and makes them fall
+  
 
   function toggleGravity() {
     state.gravityActive = !state.gravityActive;
@@ -420,7 +414,7 @@
       el.dataset.ppGravityOrig = el.style.cssText || '';
 
       const rect = el.getBoundingClientRect();
-      // pull it out of flow and animate it falling
+     
       el.style.cssText = `
         position: fixed !important;
         left: ${rect.left}px !important;
@@ -432,7 +426,7 @@
         pointer-events: none !important;
       `;
 
-      // remove it after animation
+      
       setTimeout(() => {
         try {
           el.style.cssText = el.dataset.ppGravityOrig || '';
@@ -443,8 +437,7 @@
     } catch(e) {}
   }
 
-  // ---- TOOL 6: MIRROR WORLD ----
-  // flips the whole page horizontally + inverts hue
+  
 
   function toggleMirror() {
     state.mirrorActive = !state.mirrorActive;
@@ -471,8 +464,7 @@
     } catch(e) {}
   }
 
-  // ---- TOOL 7: EYEBALL FOLLOWERS ----
-  // 8 googly eyes that follow the mouse cursor around the screen
+
 
   function toggleEyeballs() {
     state.eyeballActive = !state.eyeballActive;
@@ -584,7 +576,7 @@
           sendResponse({ visible: true });
         });
       }
-      return true; // keep channel open for async
+      return true; 
     }
 
     if (message.action === 'GET_STATUS') {
