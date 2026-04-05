@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Page-Pocalypse</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka+One&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 280px;
+      min-height: 420px;
+      background: #cc0000;
+      font-family: 'Fredoka One', 'Arial Black', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* carnival stripe background */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 12px,
+        rgba(255,255,255,0.07) 12px,
+        rgba(255,255,255,0.07) 24px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .everything { position: relative; z-index: 1; }
+
+    /* --- TOP BANNER --- */
+    .banner {
+      background: #fff;
+      padding: 14px 12px 10px;
+      text-align: center;
+      border-bottom: 4px solid #8b0000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* little pennant triangles */
+    .banner::before {
+      content: '▼ ▼ ▼ ▼ ▼ ▼ ▼ ▼ ▼ ▼';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      font-size: 10px;
+      color: #cc0000;
+      letter-spacing: 2px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .banner-logo {
+      font-family: 'Bangers', 'Arial Black', sans-serif;
+      font-size: 32px;
+      color: #cc0000;
+      letter-spacing: 3px;
+      line-height: 1;
+      text-shadow: 3px 3px 0 #8b0000, -1px -1px 0 #ff6666;
+    }
+
+    .banner-sub {
+      font-size: 10px;
+      color: #8b0000;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .skull-row {
+      font-size: 18px;
+      letter-spacing: 6px;
+      margin-top: 4px;
+    }
+
+    /* --- BODY SECTION --- */
+    .body-wrap {
+      padding: 14px 14px 10px;
+    }
+
+    /* --- BIG DEPLOY BUTTON --- */
+    .deploy-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    #deploy-btn {
+      width: 100%;
+      padding: 14px 10px;
+      background: #fff;
+      color: #cc0000;
+      border: 3px solid #fff;
+      border-radius: 6px;
+      font-family: 'Bangers', 'Arial Black', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 0 4px 0 #8b0000, 0 6px 12px rgba(0,0,0,0.4);
+      transition: all 0.1s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #deploy-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    #deploy-btn:hover {
+      background: #ffe8e8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #8b0000, 0 8px 16px rgba(0,0,0,0.5);
+    }
+
+    #deploy-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #8b0000, 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    #deploy-btn.deployed {
+      background: #8b0000;
+      color: #fff;
+      border-color: #8b0000;
+    }
+
+    /* --- STATUS BAR --- */
+    .status-bar {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      padding: 5px 10px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      transition: all 0.3s;
+    }
+
+    .status-bar.live {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border-color: rgba(255,255,255,0.5);
+      animation: pulse-bar 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-bar {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    /* --- DIVIDER --- */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .divider-text {
+      font-size: 9px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* --- TROLL FACE UPLOADER --- */
+    .troll-section {
+      background: rgba(0,0,0,0.2);
+      border: 1px dashed rgba(255,255,255,0.3);
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .troll-section-title {
+      font-size: 11px;
+      color: #fff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .troll-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #troll-preview {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.4);
+      object-fit: cover;
+      background: rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+
+    .troll-upload-area {
+      flex: 1;
+    }
+
+    #troll-upload-btn {
+      width: 100%;
+      padding: 6px 8px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 4px;
+      color: #fff;
+      font-size: 10px;
+      font-family: 'Fredoka One', sans-serif;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.1s;
+      display: block;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    #troll-upload-btn:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    #troll-file-input { display: none; }
+
+    .troll-hint {
+      font-size: 8px;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- FOOTER --- */
+    .footer {
+      background: #8b0000;
+      padding: 8px 12px;
+      text-align: center;
+      border-top: 2px solid rgba(255,255,255,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-text {
+      font-size: 8px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .footer-version {
+      font-size: 8px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* confetti blobs that animate in the background */
+    .confetti-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      opacity: 0;
+      animation: confetti-fall linear infinite;
+    }
+
+    @keyframes confetti-fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(440px) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- background confetti (injected by JS) -->
+  <div class="confetti-wrap" id="confetti-wrap"></div>
+
+  <div class="everything">
+    <div class="banner">
+      <div class="banner-logo">PAGE-POCALYPSE</div>
+      <div class="banner-sub">carnival of chaos</div>
+      <div class="skull-row">💀 🎪 💀</div>
+    </div>
+
+    <div class="body-wrap">
+
+      <button id="deploy-btn">🎪 DEPLOY APOCALYPSE</button>
+
+      <div class="status-bar" id="status-bar">awaiting deployment</div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-text">🎭 your troll face</div>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="troll-section">
+        <div class="troll-section-title">🤡 Custom Stamp Image</div>
+        <div class="troll-preview-wrap">
+<img id="troll-preview" src="troll_default.png" alt="troll face" />          <div class="troll-upload-area">
+            <button id="troll-upload-btn">📁 Upload Image</button>
+            <input type="file" id="troll-file-input" accept="image/*">
+            <div class="troll-hint">PNG / JPG / GIF supported</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <span class="footer-text">not liable for chaos</span>
+      <span class="footer-version">v2.0</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
