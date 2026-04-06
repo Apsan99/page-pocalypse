@@ -1,12 +1,12 @@
 
 
 
-// Wait for DOM to be fully loaded from here is the orignal code
+
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Popup DOM loaded');
   
-  // --- Handle troll preview image errors ---
+  
   const trollPreview = document.getElementById('troll-preview');
   if (trollPreview) {
     trollPreview.onerror = function() {
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
   
-  // --- Deploy button functionality ---
+  
   const deployBtn = document.getElementById('deploy-btn');
   const statusEl = document.getElementById('status-bar');
   
@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     deployBtn.addEventListener('click', async () => {
       console.log('Deploy button clicked!');
       
-      // Update UI immediately
+      
       if (statusEl) {
         statusEl.textContent = ' DEPLOYING CHAOS... ';
         statusEl.style.display = 'block';
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       
       try {
-        // Get current active tab
+        
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
         console.log('Current tab:', tab);
         
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
         
-        // Check if content script is already injected by trying to send a message
+        
         let contentScriptInjected = false;
         try {
           const testResponse = await chrome.tabs.sendMessage(tab.id, { action: 'GET_STATUS' });
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
           console.log('Content script not injected yet, injecting now...');
         }
         
-        // Inject content script if not already present
+        
         if (!contentScriptInjected) {
           try {
             await chrome.scripting.executeScript({
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             console.log('Content script injected successfully');
             
-            // Also inject CSS if you have it
+            
             try {
               await chrome.scripting.insertCSS({
                 target: { tabId: tab.id },
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
         
-        // Send the TOGGLE_TOOLBAR message (this is what content.js expects)
+        
         try {
           console.log('Sending TOGGLE_TOOLBAR message...');
           const response = await chrome.tabs.sendMessage(tab.id, { action: 'TOGGLE_TOOLBAR' });
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.error('Deploy button not found in DOM!');
   }
   
-  // --- Troll image upload functionality ---
+  // --- Troll image upload functionality 
   const uploadBtn = document.getElementById('troll-upload-btn');
   const fileInput = document.getElementById('troll-file-input');
   
@@ -145,11 +145,11 @@ document.addEventListener('DOMContentLoaded', () => {
           const imageDataUrl = e.target.result;
           trollPreview.src = imageDataUrl;
           
-          // Save to chrome storage with the correct key
+          
           chrome.storage.local.set({ customTrollFace: imageDataUrl }, () => {
             console.log('Troll face saved to storage');
             
-            // Also notify the content script to update the cursor
+            
             updateContentScriptTrollFace(imageDataUrl);
           });
         };
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   
-  // Function to update content script with new troll face
+  
   async function updateContentScriptTrollFace(imageDataUrl) {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   
-  // --- Create confetti animation ---
+  
   const confettiWrap = document.getElementById('confetti-wrap');
   if (confettiWrap) {
     for (let i = 0; i < 50; i++) {

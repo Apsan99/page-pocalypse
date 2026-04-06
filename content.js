@@ -17,7 +17,7 @@
     }
   }
 
-  // state for all tools
+  
   const state = {
     toolbarVisible: false,
     spinActive: false,
@@ -26,36 +26,36 @@
     gravityActive: false,
     mirrorActive: false,
     eyeballActive: false,
-    trollFaceUrl: null, // set from storage or upload
+    trollFaceUrl: null, 
   };
 
-  // weakmap tracks spin level per element
+  
   const spinMap = new WeakMap();
 
-  // style tags we inject
+  
   let comicStyleEl = null;
   let trollCursorStyleEl = null;
   let comicBubblesInterval = null;
 
-  // troll click handler ref
+  
   let trollClickHandler = null;
 
-  // gravity interval
+  
   let gravityInterval = null;
 
-  // eyeball elements and mousemove handler
+  
   let eyeballs = [];
   let eyeballMouseHandler = null;
 
-  // spin event handler refs
+
   let spinOverHandler = null;
   let spinOutHandler = null;
   let spinClickHandler = null;
 
-  // sidebar element
+  
   let sidebar = null;
 
-  // ---- LOAD SAVED TROLL FACE ----
+  
   function loadTrollFace(cb) {
     try {
       chrome.storage.local.get(['customTrollFace'], function(result) {
@@ -72,7 +72,7 @@
     }
   }
 
-  // ---- BUILD TOOLBAR ----
+  
 
   function buildToolbar() {
     if (sidebar && document.body.contains(sidebar)) {
